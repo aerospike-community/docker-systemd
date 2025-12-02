@@ -4,8 +4,8 @@ ver:=$(shell cat VERSION)
 define _amddebscript
 ver=$(cat VERSION)
 cat <<EOF > bin/deb/DEBIAN/control
-Website: www.glonek.io
-Maintainer: Robert Glonek <robert@glonek.uk>
+Website: www.aerospike.com
+Maintainer: Robert Glonek <rglonek@aerospike.com>
 Name: docker-systemd
 Package: docker-systemd
 Section: docker-systemd
@@ -18,8 +18,8 @@ export amddebscript = $(value _amddebscript)
 define _armdebscript
 ver=$(cat VERSION)
 cat <<EOF > bin/deb/DEBIAN/control
-Website: www.glonek.io
-Maintainer: Robert Glonek <robert@glonek.uk>
+Website: www.aerospike.com
+Maintainer: Robert Glonek <rglonek@aerospike.com>
 Name: docker-systemd
 Package: docker-systemd
 Section: docker-systemd

@@ -1,25 +1,5 @@
 # Getting started
 
-## Getting started with prebuilt images
-
-Prebuild images are available from latest with just the binary entrypoint added.
-
-```
-docker run -itd robertglonek/ubuntu:24.04
-docker run -itd robertglonek/ubuntu:22.04
-docker run -itd robertglonek/ubuntu:20.04
-
-docker run -itd robertglonek/debian:12
-docker run -itd robertglonek/debian:11
-docker run -itd robertglonek/debian:10
-docker run -itd robertglonek/debian:9
-
-docker run -itd robertglonek/rockylinux:9
-docker run -itd robertglonek/rockylinux:8
-
-docker run -itd robertglonek/centos:stream9
-```
-
 ## Show me a demo
 
 Check out the [test/](/test) directory in this repo for a working basic demo. This installs and is capable of running: `aerospike`, `aerospike-prometheus-exporter`, `apache2`, `mariadb-server` and `postfix`. Some of these are already enabled by default upon installation. Just copy the `systemd-xxx` to `test/init` and go for it.
@@ -62,9 +42,9 @@ FROM ubuntu:22.04
 RUN apt-get update && \
   apt-get -y install ca-certificates curl gnupg && \
   install -m 0755 -d /etc/apt/keyrings && \
-  curl -fsSL https://rglonek.github.io/docker-systemd/ubuntu/KEY.gpg | gpg --dearmor -o /etc/apt/keyrings/rglonek.gpg && \
-  chmod a+r /etc/apt/keyrings/rglonek.gpg
-RUN echo "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/rglonek.gpg] https://rglonek.github.io/docker-systemd/ubuntu ./" | tee -a /etc/apt/sources.list.d/rglonek.list > /dev/null && \
+  curl -fsSL https://aerospike-community.github.io/docker-systemd/ubuntu/KEY.gpg | gpg --dearmor -o /etc/apt/keyrings/docker-systemd.gpg && \
+  chmod a+r /etc/apt/keyrings/docker-systemd.gpg
+RUN echo "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker-systemd.gpg] https://aerospike-community.github.io/docker-systemd/ubuntu ./" | tee -a /etc/apt/sources.list.d/docker-systemd.list > /dev/null && \
   apt-get update && \
   apt-get -y install docker-systemd
 ENTRYPOINT ["/usr/sbin/init-docker-systemd"]
@@ -77,10 +57,10 @@ ENTRYPOINT ["/usr/sbin/init-docker-systemd"]
 $APT update
 $APT -y install ca-certificates curl gnupg sudo
 sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://rglonek.github.io/docker-systemd/ubuntu/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rglonek.gpg
-sudo chmod a+r /etc/apt/keyrings/rglonek.gpg
+curl -fsSL https://aerospike-community.github.io/docker-systemd/ubuntu/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker-systemd.gpg
+sudo chmod a+r /etc/apt/keyrings/docker-systemd.gpg
 
-echo "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/rglonek.gpg] https://rglonek.github.io/docker-systemd/ubuntu ./" | sudo tee /etc/apt/sources.list.d/rglonek.list > /dev/null
+echo "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker-systemd.gpg] https://aerospike-community.github.io/docker-systemd/ubuntu ./" | sudo tee /etc/apt/sources.list.d/docker-systemd.list > /dev/null
 sudo apt-get update
 sudo apt-get -y install docker-systemd
 sudo /usr/sbin/init-docker-systemd
@@ -90,9 +70,9 @@ sudo /usr/sbin/init-docker-systemd
 
 ```Dockerfile
 FROM centos:7
-RUN rpm --import https://rglonek.github.io/docker-systemd/ubuntu/KEY.gpg && \
+RUN rpm --import https://aerospike-community.github.io/docker-systemd/ubuntu/KEY.gpg && \
   yum -y install yum-utils && \
-  yum-config-manager --add-repo https://rglonek.github.io/docker-systemd/rh && \
+  yum-config-manager --add-repo https://aerospike-community.github.io/docker-systemd/rh && \
   yum -y install docker-systemd
 ENTRYPOINT ["/usr/sbin/init-docker-systemd"]
 ```
